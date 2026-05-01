@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+    <h1>My Tasks</h1>
+
+    <form id="addForm">
+      <input
+        id="taskInput"
+        type="text"
+        placeholder="What needs to be done?"
+        maxlength="200"
+        autocomplete="off"
+      />
+      <button type="submit">Add</button>
+    </form>
+
+    <ul id="taskList"></ul>
+
+    <p id="emptyMsg" class="empty">No tasks yet — add one above!</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

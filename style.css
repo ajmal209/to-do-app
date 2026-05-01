@@ -1,0 +1,172 @@
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Page ── */
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #eef0f7;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 56px 16px;
+  color: #1e1e2e;
+}
+
+/* ── Card ── */
+.app {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 460px;
+  padding: 36px 32px 32px;
+  height: fit-content;
+}
+
+h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 28px;
+}
+
+/* ── Add form ── */
+#addForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+#addForm input {
+  flex: 1;
+  padding: 11px 15px;
+  border: 1.5px solid #d4d6e0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #f8f9fc;
+}
+
+#addForm input:focus {
+  border-color: #6366f1;
+  background: #fff;
+}
+
+#addForm button {
+  padding: 11px 20px;
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+#addForm button:hover  { background: #4f52d4; }
+#addForm button:active { transform: scale(0.97); }
+
+/* ── Task list ── */
+#taskList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Task item ── */
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: #f8f9fc;
+  border: 1.5px solid #e8eaf0;
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.task:hover {
+  border-color: #c7c9d8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom checkbox */
+.task input[type="checkbox"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #c7c9d8;
+  border-radius: 6px;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.task input[type="checkbox"]:checked {
+  background: #6366f1;
+  border-color: #6366f1;
+}
+
+.task input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 6px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+/* Task label */
+.task label {
+  flex: 1;
+  font-size: 0.95rem;
+  cursor: pointer;
+  word-break: break-word;
+  transition: color 0.2s;
+}
+
+.task.done label {
+  text-decoration: line-through;
+  color: #a0a3b8;
+}
+
+/* Delete button */
+.task .delete-btn {
+  background: none;
+  border: none;
+  color: #c7c9d8;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
+}
+
+.task .delete-btn:hover {
+  color: #ef4444;
+  background: #fff0f0;
+}
+
+/* ── Empty state ── */
+.empty {
+  text-align: center;
+  color: #a0a3b8;
+  font-size: 0.9rem;
+  padding: 28px 0 4px;
+}
