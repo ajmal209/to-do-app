@@ -12,17 +12,31 @@
     <h1>My Tasks</h1>
 
     <form id="addForm">
-      <input
-        id="taskInput"
-        type="text"
-        placeholder="What needs to be done?"
-        maxlength="200"
-        autocomplete="off"
-      />
-      <button type="submit">Add</button>
+      <!-- Row 1: task text + submit button -->
+      <div class="form-row">
+        <input
+          id="taskInput"
+          type="text"
+          placeholder="What needs to be done?"
+          maxlength="200"
+          autocomplete="off"
+        />
+        <button type="submit">Add</button>
+      </div>
+
+      <!-- Row 2: optional due date and time -->
+      <div class="form-row date-row">
+        <span class="field-label">Due</span>
+        <input id="dueDateInput" type="date" title="Due date (optional)" />
+        <input id="dueTimeInput" type="time" title="Due time (optional)" />
+      </div>
     </form>
 
     <ul id="taskList"></ul>
+
+    <div id="listFooter" class="list-footer">
+      <button id="clearAllBtn" class="clear-all-btn">Clear all tasks</button>
+    </div>
 
     <p id="emptyMsg" class="empty">No tasks yet — add one above!</p>
   </div>

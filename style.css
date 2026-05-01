@@ -8,165 +8,260 @@
 /* ── Page ── */
 body {
   font-family: 'Segoe UI', system-ui, sans-serif;
-  background: #eef0f7;
+  background: #f2f2f2;
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  padding: 56px 16px;
-  color: #1e1e2e;
+  padding: 64px 16px;
+  color: #111;
 }
 
 /* ── Card ── */
 .app {
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
   width: 100%;
-  max-width: 460px;
-  padding: 36px 32px 32px;
+  max-width: 520px;
+  padding: 40px 36px 36px;
   height: fit-content;
 }
 
 h1 {
-  font-size: 1.7rem;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  margin-bottom: 28px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin-bottom: 32px;
+  color: #111;
 }
 
 /* ── Add form ── */
 #addForm {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 28px;
 }
 
-#addForm input {
+/* Task text input */
+.form-row input[type="text"] {
   flex: 1;
-  padding: 11px 15px;
-  border: 1.5px solid #d4d6e0;
-  border-radius: 10px;
+  padding: 11px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
   font-size: 0.95rem;
-  color: inherit;
+  color: #111;
   outline: none;
-  transition: border-color 0.2s;
-  background: #f8f9fc;
-}
-
-#addForm input:focus {
-  border-color: #6366f1;
   background: #fff;
+  font-family: inherit;
+  transition: border-color 0.15s;
 }
 
-#addForm button {
+.form-row input[type="text"]:focus {
+  border-color: #111;
+}
+
+/* Add button */
+.form-row button[type="submit"] {
   padding: 11px 20px;
-  background: #6366f1;
+  background: #111;
   color: #fff;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 500;
+  font-family: inherit;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
   white-space: nowrap;
+  transition: background 0.15s;
 }
 
-#addForm button:hover  { background: #4f52d4; }
-#addForm button:active { transform: scale(0.97); }
+.form-row button[type="submit"]:hover  { background: #333; }
+.form-row button[type="submit"]:active { background: #000; }
+
+/* "Due" label */
+.field-label {
+  font-size: 0.8rem;
+  color: #999;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Date and time inputs */
+input[type="date"],
+input[type="time"] {
+  padding: 9px 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #111;
+  outline: none;
+  background: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+input[type="date"]:focus,
+input[type="time"]:focus {
+  border-color: #111;
+}
+
+input[type="date"] { flex: 1; min-width: 130px; }
+input[type="time"] { width: 112px; flex-shrink: 0; }
 
 /* ── Task list ── */
 #taskList {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 2px;
 }
 
 /* ── Task item ── */
 .task {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 14px;
-  background: #f8f9fc;
-  border: 1.5px solid #e8eaf0;
-  border-radius: 10px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 4px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.1s;
 }
 
-.task:hover {
-  border-color: #c7c9d8;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+.task:last-child {
+  border-bottom: none;
 }
 
 /* Custom checkbox */
 .task input[type="checkbox"] {
   appearance: none;
-  width: 20px;
-  height: 20px;
-  border: 2px solid #c7c9d8;
-  border-radius: 6px;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #ccc;
+  border-radius: 4px;
   flex-shrink: 0;
   cursor: pointer;
   position: relative;
+  margin-top: 2px;
   transition: background 0.15s, border-color 0.15s;
 }
 
 .task input[type="checkbox"]:checked {
-  background: #6366f1;
-  border-color: #6366f1;
+  background: #111;
+  border-color: #111;
 }
 
 .task input[type="checkbox"]:checked::after {
   content: '';
   position: absolute;
-  left: 5px;
-  top: 2px;
+  left: 4px;
+  top: 1px;
   width: 6px;
   height: 10px;
-  border: 2px solid #fff;
+  border: 1.5px solid #fff;
   border-top: none;
   border-left: none;
   transform: rotate(45deg);
 }
 
-/* Task label */
-.task label {
+/* Content wrapper */
+.task-content {
   flex: 1;
+  min-width: 0;
+}
+
+/* Task label */
+.task-content label {
+  display: block;
   font-size: 0.95rem;
   cursor: pointer;
   word-break: break-word;
-  transition: color 0.2s;
+  line-height: 1.45;
+  color: #111;
+  transition: color 0.15s;
 }
 
-.task.done label {
+.task.done .task-content label {
   text-decoration: line-through;
-  color: #a0a3b8;
+  color: #bbb;
+}
+
+/* Meta row */
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 5px;
+  font-size: 0.73rem;
+  color: #aaa;
+  letter-spacing: 0.01em;
+}
+
+.meta-sep {
+  color: #ddd;
+}
+
+/* Overdue */
+.overdue {
+  color: #cc2200;
+  font-weight: 600;
 }
 
 /* Delete button */
 .task .delete-btn {
   background: none;
   border: none;
-  color: #c7c9d8;
-  font-size: 1.1rem;
+  color: #ccc;
+  font-size: 0.85rem;
   line-height: 1;
-  padding: 4px 6px;
-  border-radius: 6px;
+  padding: 4px 2px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: color 0.15s, background 0.15s;
+  font-family: inherit;
+  transition: color 0.15s;
 }
 
 .task .delete-btn:hover {
-  color: #ef4444;
-  background: #fff0f0;
+  color: #111;
+}
+
+/* ── List footer (clear all) ── */
+.list-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.clear-all-btn {
+  background: none;
+  border: none;
+  color: #bbb;
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 4px 0;
+  letter-spacing: 0.02em;
+  transition: color 0.15s;
+}
+
+.clear-all-btn:hover {
+  color: #111;
 }
 
 /* ── Empty state ── */
 .empty {
   text-align: center;
-  color: #a0a3b8;
-  font-size: 0.9rem;
-  padding: 28px 0 4px;
+  color: #bbb;
+  font-size: 0.88rem;
+  padding: 32px 0 4px;
+  letter-spacing: 0.01em;
 }
